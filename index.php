@@ -340,6 +340,7 @@ $colors = [
             document.getElementById('totalFav').textContent = fav;
         }
     </script>
+    <script src="contents/preview.js"></script>
 </body>
 
 </html>

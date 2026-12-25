@@ -1175,3 +1175,52 @@ body::before {
 :root[data-theme="light"] .note-content::-webkit-scrollbar-thumb:hover {
     background: rgba(0, 0, 0, 0.35);
 }
+/* ---------- link hover preview ---------- */
+.link-preview {
+    position: fixed;
+    z-index: 9999;
+    width: 240px;
+    padding: 6px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    animation: linkPreviewIn 0.15s ease;
+}
+.link-preview img {
+    display: block;
+    width: 100%;
+    max-height: 330px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.2);
+}
+.link-preview-caption {
+    margin-top: 5px;
+    font-size: 11px;
+    line-height: 1.35;
+    max-height: 30px;
+    overflow: hidden;
+    color: var(--text-secondary);
+    text-align: center;
+}
+.link-preview-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 64px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+.link-preview-error {
+    color: var(--text-muted);
+}
+.link-preview-error i {
+    color: #ef4444;
+}
+@keyframes linkPreviewIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}

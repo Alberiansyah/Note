@@ -33,6 +33,7 @@ A web-based note-taking app with automatic duplicate line detection, written in 
 ### Misc
 - Batch-open links from a note (slider 1-40)
 - Auto-linked URLs
+- **Hover link preview** for `nhentai.net` & `hitomi.la` links (gallery cover or artist's latest work thumbnail), served via `preview.php` (DoH-bypassed proxy + disk cache in `cache/preview/`)
 - Live stats: total notes, pinned, favorites (updates on filter)
 - Word count, character count, line count per note
 

@@ -134,6 +134,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
     <script src="contents/vendor/code-mirror/codemirror.min.js"></script>
+    <script src="contents/preview.js"></script>
     <script>
         const savedTheme = localStorage.getItem('theme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -272,6 +273,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             checkDuplicates(editor);
             updateStats();
         });
+
+        /* ---- hover preview untuk URL di dalam editor CodeMirror ---- */
+        const cmWrapper = document.querySelector('.CodeMirror');
+        if (cmWrapper) {
+            let cmHoverTimer = null;
+            let lastHoverUrl = null;
+
+            cmWrapper.addEventListener('mousemove', (e) => {
+                clearTimeout(cmHoverTimer);
+                cmHoverTimer = setTimeout(() => {
+                    if (typeof LinkPreview === 'undefined') return;
+                    const pos = editor.coordsChar({ left: e.clientX, top: e.clientY }, 'window');
+                    const lineText = editor.getLine(pos.line) || '';
+                    const re = /https?:\/\/[^\s]+/g;
+                    let m, url = null;
+                    while ((m = re.exec(lineText))) {
+                        if (pos.ch >= m.index && pos.ch <= m.index + m[0].length) { url = m[0]; break; }
+                    }
+                    if (url && LinkPreview.isPreviewable(url)) {
+                        lastHoverUrl = url;
+                        LinkPreview.schedule(url, e.clientX, e.clientY);
+                    } else {
+                        if (lastHoverUrl) LinkPreview.hide();
+                        lastHoverUrl = null;
+                    }
+                }, 200);
+            });
+
+            cmWrapper.addEventListener('mouseleave', () => {
+                clearTimeout(cmHoverTimer);
+                if (lastHoverUrl) LinkPreview.hide();
+                lastHoverUrl = null;
+            });
+        }
 
         searchInput.addEventListener('input', e => doSearch(e.target.value));
         nextBtn.onclick = () => jumpTo(searchIndex + 1);
